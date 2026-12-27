@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Каталог тестов{% endblock %}
+{% block content %}
+  <h2>Тесты</h2>
+
+  <form method="get" class="toolbar">
+    <input type="text" name="q" placeholder="Поиск по названию..." value="{{ q }}">
+    <select name="status">
+      <option value="all" {% if status == 'all' %}selected{% endif %}>Все статусы</option>
+      <option value="active" {% if status == 'active' %}selected{% endif %}>Активные</option>
+      <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Отключённые</option>
+    </select>
+    <select name="sort">
+      <option value="id_desc" {% if sort == 'id_desc' %}selected{% endif %}>Сначала новые</option>
+      <option value="title_asc" {% if sort == 'title_asc' %}selected{% endif %}>По названию (А-Я)</option>
+      <option value="pass_desc" {% if sort == 'pass_desc' %}selected{% endif %}>По проходному баллу</option>
+    </select>
+    <button type="submit">Применить</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Лимит (мин)</th>
+        <th>Проходной (%)</th>
+        <th>Статус</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in tests %}
+        <tr>
+          <td>{{ t['id'] }}</td>
+          <td>{{ t['title'] }}</td>
+          <td>{{ t['time_limit_min'] }}</td>
+          <td>{{ t['pass_score'] }}</td>
+          <td>{{ 'Активен' if t['is_active'] else 'Отключён' }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">Тестов пока нет.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
