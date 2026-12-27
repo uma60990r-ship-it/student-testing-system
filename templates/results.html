@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Результаты{% endblock %}
+{% block content %}
+  <h2>Результаты попыток</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Студент</th>
+        <th>Тест</th>
+        <th>Результат (%)</th>
+        <th>Статус</th>
+        <th>Завершено</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r['id'] }}</td>
+          <td>{{ r['student_name'] }}</td>
+          <td>{{ r['test_title'] }}</td>
+          <td>{{ r['score_pct'] }}</td>
+          <td>{{ 'Сдан' if r['passed'] else 'Не сдан' }}</td>
+          <td>{{ r['finished_at'] or '-' }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">Попыток пока нет.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

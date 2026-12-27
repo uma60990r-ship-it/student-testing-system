@@ -70,12 +70,11 @@ def init_db():
             """
         )
 
-        # Стартовые аккаунты (если таблица users ещё пустая)
         count = conn.execute("SELECT COUNT(*) AS cnt FROM users").fetchone()["cnt"]
         if count == 0:
             users = [
                 ("admin", generate_password_hash("admin123"), "Администратор", "admin"),
-                ("teacher", generate_password_hash("teach123"), "Преподаватель Иванов", "teacher"),
+                ("teacher", generate_password_hash("ibodov"), "Преподаватель Ибодов", "teacher"),
                 ("student", generate_password_hash("stud123"), "Студент Петров", "student"),
             ]
             conn.executemany(

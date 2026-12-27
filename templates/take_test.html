@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Прохождение теста{% endblock %}
+{% block content %}
+  <h2>{{ test['title'] }}</h2>
+  <p>{{ test['description'] or '' }}</p>
+  <p>Лимит: {{ test['time_limit_min'] }} мин | Проходной балл: {{ test['pass_score'] }}%</p>
+
+  <form method="post">
+    {% for q in questions %}
+      <div class="card">
+        <p><b>{{ loop.index }}. {{ q['prompt'] }}</b> ({{ q['points'] }} балл.)</p>
+        {% for opt in options_by_q[q['id']] %}
+          <p>
+            <label>
+              <input type="radio" name="q_{{ q['id'] }}" value="{{ opt['id'] }}" required>
+              {{ opt['option_text'] }}
+            </label>
+          </p>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    <button type="submit">Завершить тест</button>
+  </form>
+{% endblock %}
