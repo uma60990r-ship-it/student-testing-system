@@ -2,38 +2,220 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Система тестирования{% endblock %}</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 980px; margin: 24px auto; padding: 0 16px; }
-    nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #ccc; padding-bottom: 12px; margin-bottom: 20px; }
-    .msg { padding: 10px 12px; background: #eef6ee; border: 1px solid #5a9; margin-bottom: 16px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .card { border: 1px solid #ddd; padding: 12px; margin-bottom: 12px; }
+    :root {
+      --bg: #0f172a;
+      --surface: #111827;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --ok-border: rgba(34, 197, 94, 0.45);
+      --border: rgba(148, 163, 184, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 10% 15%, rgba(37, 99, 235, 0.14), transparent 45%),
+        var(--bg);
+    }
+
+    .page {
+      max-width: 1040px;
+      margin: 28px auto 48px;
+      padding: 0 18px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      background: rgba(17, 24, 39, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      margin-right: auto;
+      color: #fff;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    nav a:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .user-pill b { color: var(--text); }
+
+    .role-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .msg {
+      padding: 12px 15px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      color: #dcfce7;
+      font-size: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+      width: auto;
+      margin: 0 8px 0 0;
+    }
+
+    button, .btn, input[type="submit"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061220;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    button:hover, .btn:hover, input[type="submit"]:hover {
+      filter: brightness(1.08);
+    }
   </style>
 </head>
 <body>
-  <nav>
-    <strong>Тестирование студентов</strong>
-    {% if user %}
-      <a href="{{ url_for('index') }}">Тесты</a>
-      <a href="{{ url_for('results') }}">Результаты</a>
-      <span>Пользователь: <b>{{ user['full_name'] }}</b> ({{ user['role'] }})</span>
-      <a href="{{ url_for('logout') }}">Выйти</a>
-    {% else %}
-      <a href="{{ url_for('login') }}">Вход</a>
-    {% endif %}
-  </nav>
+  <div class="page">
+    <nav>
+      <span class="brand">Тестирование студентов</span>
+      {% if user %}
+        <a href="{{ url_for('index') }}">Тесты</a>
+        <a href="{{ url_for('results') }}">Результаты</a>
+        <span class="user-pill">
+          <b>{{ user['full_name'] }}</b>
+          <span class="role-badge">{{ user['role'] }}</span>
+        </span>
+        <a href="{{ url_for('logout') }}">Выйти</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Вход</a>
+      {% endif %}
+    </nav>
 
-  {% with messages = get_flashed_messages() %}
-    {% if messages %}
-      {% for m in messages %}
-        <div class="msg">{{ m }}</div>
-      {% endfor %}
-    {% endif %}
-  {% endwith %}
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for m in messages %}
+          <div class="msg">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
 
-  {% block content %}{% endblock %}
+    {% block content %}{% endblock %}
+  </div>
 </body>
 </html>

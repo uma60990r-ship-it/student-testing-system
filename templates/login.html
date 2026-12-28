@@ -1,19 +1,90 @@
 {% extends "base.html" %}
 {% block title %}Вход{% endblock %}
 {% block content %}
-  <h2>Вход в систему</h2>
-  <form method="post">
-    <p>
-      <label>Логин:<br>
-      <input type="text" name="username" required></label>
-    </p>
-    <p>
-      <label>Пароль:<br>
-      <input type="password" name="password" required></label>
-    </p>
-    <button type="submit">Войти</button>
-  </form>
-  <p style="color: #666; margin-top: 16px;">
-    Тестовые логины: <code>admin / admin123</code>, <code>teacher / ibodov</code>, <code>student / stud123</code>.
-  </p>
+  <style>
+    .login-wrap {
+      max-width: 440px;
+      margin: 28px auto;
+    }
+    .login-subtitle {
+      margin: -6px 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .login-submit {
+      width: 100%;
+      padding: 11px 16px;
+      margin-top: 4px;
+    }
+    .demo-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .demo-chip {
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .demo-chip:hover {
+      border-color: var(--accent);
+      filter: none;
+    }
+    code {
+      color: var(--accent);
+    }
+  </style>
+
+  <div class="login-wrap">
+    <div class="card">
+      <h2 style="margin-top: 0;">Вход в систему</h2>
+      <p class="login-subtitle">Введите логин и пароль учётной записи</p>
+
+      <form method="post" id="loginForm">
+        <p style="margin: 0;">
+          <label>Логин
+            <input type="text" name="username" autocomplete="username" required>
+          </label>
+        </p>
+        <p style="margin: 0;">
+          <label>Пароль
+            <input type="password" name="password" autocomplete="current-password" required>
+          </label>
+        </p>
+        <button type="submit" class="login-submit">Войти</button>
+      </form>
+
+      <div class="demo-box">
+        <div>Тестовые логины (клик подставит данные):</div>
+        <div class="demo-chips">
+          <button type="button" class="demo-chip" onclick="fillDemo('admin', 'admin123')">admin</button>
+          <button type="button" class="demo-chip" onclick="fillDemo('teacher', 'ibodov')">teacher</button>
+          <button type="button" class="demo-chip" onclick="fillDemo('student', 'stud123')">student</button>
+        </div>
+        <div style="margin-top: 10px;">
+          <code>admin / admin123</code>, <code>teacher / ibodov</code>, <code>student / stud123</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function fillDemo(user, pass) {
+      const form = document.getElementById('loginForm');
+      form.querySelector('input[name="username"]').value = user;
+      form.querySelector('input[name="password"]').value = pass;
+    }
+  </script>
 {% endblock %}

@@ -1,45 +1,188 @@
 {% extends "base.html" %}
 {% block title %}Вопросы теста{% endblock %}
 {% block content %}
-  <h2>Вопросы теста: {{ test['title'] }}</h2>
-  <p><a href="{{ url_for('index') }}">← Назад к тестам</a></p>
+  <style>
+    .manage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .manage-head h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 14px;
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+    }
+    .back-link:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .q-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .q-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .q-points-pill {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .opt-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .opt-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+    }
+    .opt-item.is-correct {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .correct-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      flex-shrink: 0;
+    }
+    .btn-danger-sm {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      flex-shrink: 0;
+    }
+    .btn-danger-sm:hover {
+      background: rgba(239, 68, 68, 0.28);
+      filter: none;
+    }
+    .empty-msg {
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+
+  <div class="manage-head">
+    <h2>Вопросы теста: {{ test['title'] }}</h2>
+    <a href="{{ url_for('index') }}" class="back-link">← Назад к тестам</a>
+  </div>
 
   <div class="card">
-    <h3>Добавить вопрос</h3>
+    <h3 style="margin-top: 0;">Добавить вопрос</h3>
     <form method="post">
-      <p><label>Текст вопроса:<br><input type="text" name="prompt" size="70" required></label></p>
-      <p><label>Баллы:<br><input type="number" name="points" value="1" min="1" required></label></p>
-      <p><label>Вариант 1: <input type="text" name="opt1" size="50"></label></p>
-      <p><label>Вариант 2: <input type="text" name="opt2" size="50"></label></p>
-      <p><label>Вариант 3: <input type="text" name="opt3" size="50"></label></p>
-      <p><label>Вариант 4: <input type="text" name="opt4" size="50"></label></p>
-      <p>
-        <label>Правильный вариант:
-          <select name="correct_opt">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-          </select>
-        </label>
-      </p>
+      <div class="form-row-2">
+        <p style="margin: 0; grid-column: 1 / -1;">
+          <label>Текст вопроса
+            <input type="text" name="prompt" required>
+          </label>
+        </p>
+        <p style="margin: 0;">
+          <label>Баллы
+            <input type="number" name="points" value="1" min="1" required>
+          </label>
+        </p>
+        <p style="margin: 0;">
+          <label>Правильный вариант
+            <select name="correct_opt">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+        </p>
+      </div>
+
+      <div class="opts-grid">
+        <p style="margin: 0;"><label>Вариант 1 <input type="text" name="opt1"></label></p>
+        <p style="margin: 0;"><label>Вариант 2 <input type="text" name="opt2"></label></p>
+        <p style="margin: 0;"><label>Вариант 3 <input type="text" name="opt3"></label></p>
+        <p style="margin: 0;"><label>Вариант 4 <input type="text" name="opt4"></label></p>
+      </div>
+
       <button type="submit">Добавить вопрос</button>
     </form>
   </div>
 
   {% for q in questions %}
     <div class="card">
-      <b>{{ loop.index }}. {{ q['prompt'] }}</b> ({{ q['points'] }} балл.)
-      <form method="post" action="{{ url_for('delete_question', question_id=q['id']) }}" style="display:inline; margin-left:12px;">
-        <button type="submit">Удалить вопрос</button>
-      </form>
-      <ul>
+      <div class="q-card-top">
+        <div class="q-card-title">
+          {{ loop.index }}. {{ q['prompt'] }}
+          <span class="q-points-pill">{{ q['points'] }} балл.</span>
+        </div>
+        <form method="post" action="{{ url_for('delete_question', question_id=q['id']) }}" style="margin: 0;">
+          <button type="submit" class="btn-danger-sm">Удалить вопрос</button>
+        </form>
+      </div>
+
+      <ul class="opt-list">
         {% for opt in options_by_q[q['id']] %}
-          <li>{{ opt['option_text'] }} {% if opt['is_correct'] %}<b>(верный)</b>{% endif %}</li>
+          <li class="opt-item {% if opt['is_correct'] %}is-correct{% endif %}">
+            <span>{{ opt['option_text'] }}</span>
+            {% if opt['is_correct'] %}
+              <span class="correct-badge">верный</span>
+            {% endif %}
+          </li>
         {% endfor %}
       </ul>
     </div>
   {% else %}
-    <p>Вопросов пока нет.</p>
+    <div class="card empty-msg">Вопросов пока нет.</div>
   {% endfor %}
 {% endblock %}

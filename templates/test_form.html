@@ -1,28 +1,102 @@
 {% extends "base.html" %}
 {% block title %}{{ 'Редактировать тест' if test else 'Новый тест' }}{% endblock %}
 {% block content %}
-  <h2>{{ 'Редактировать тест' if test else 'Создать тест' }}</h2>
-  <form method="post">
-    <p>
-      <label>Название:<br>
-      <input type="text" name="title" value="{{ test['title'] if test else '' }}" required></label>
-    </p>
-    <p>
-      <label>Описание:<br>
-      <textarea name="description" rows="3" cols="50">{{ test['description'] if test else '' }}</textarea></label>
-    </p>
-    <p>
-      <label>Лимит времени (мин):<br>
-      <input type="number" name="time_limit_min" value="{{ test['time_limit_min'] if test else 30 }}" min="1" required></label>
-    </p>
-    <p>
-      <label>Проходной балл (%):<br>
-      <input type="number" name="pass_score" value="{{ test['pass_score'] if test else 60 }}" min="0" max="100" required></label>
-    </p>
-    <p>
-      <label><input type="checkbox" name="is_active" {% if not test or test['is_active'] %}checked{% endif %}> Активен</label>
-    </p>
-    <button type="submit">Сохранить</button>
-    <a href="{{ url_for('index') }}">Отмена</a>
-  </form>
+  <style>
+    .form-wrap {
+      max-width: 680px;
+      margin: 12px auto;
+    }
+    .form-head {
+      margin: 0 0 18px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .check-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      margin: 4px 0 18px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cancel-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .cancel-link:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+  </style>
+
+  <div class="form-wrap">
+    <div class="card">
+      <h2 class="form-head">{{ 'Редактировать тест' if test else 'Создать тест' }}</h2>
+
+      <form method="post">
+        <p style="margin: 0;">
+          <label>Название
+            <input type="text" name="title" value="{{ test['title'] if test else '' }}" required>
+          </label>
+        </p>
+
+        <p style="margin: 0;">
+          <label>Описание
+            <textarea name="description" rows="4">{{ test['description'] if test else '' }}</textarea>
+          </label>
+        </p>
+
+        <div class="form-grid-2">
+          <p style="margin: 0;">
+            <label>Лимит времени (мин)
+              <input type="number" name="time_limit_min" value="{{ test['time_limit_min'] if test else 30 }}" min="1" required>
+            </label>
+          </p>
+
+          <p style="margin: 0;">
+            <label>Проходной балл (%)
+              <input type="number" name="pass_score" value="{{ test['pass_score'] if test else 60 }}" min="0" max="100" required>
+            </label>
+          </p>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" name="is_active" {% if not test or test['is_active'] %}checked{% endif %}>
+          <span>Активен</span>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit">Сохранить</button>
+          <a href="{{ url_for('index') }}" class="cancel-link">Отмена</a>
+        </div>
+      </form>
+    </div>
+  </div>
 {% endblock %}

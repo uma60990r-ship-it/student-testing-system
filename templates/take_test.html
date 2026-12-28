@@ -1,24 +1,136 @@
 {% extends "base.html" %}
 {% block title %}Прохождение теста{% endblock %}
 {% block content %}
-  <h2>{{ test['title'] }}</h2>
-  <p>{{ test['description'] or '' }}</p>
-  <p>Лимит: {{ test['time_limit_min'] }} мин | Проходной балл: {{ test['pass_score'] }}%</p>
+  <style>
+    .test-header {
+      margin-bottom: 18px;
+    }
+    .test-title {
+      margin: 0 0 8px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .test-desc {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .test-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .meta-pill span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .q-prompt {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .q-points {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      margin: 0;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .option-row:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .option-row:has(input:checked) {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.15);
+    }
+    .submit-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+    .submit-btn {
+      padding: 12px 24px;
+      font-size: 15px;
+    }
+  </style>
+
+  <div class="card test-header">
+    <h2 class="test-title">{{ test['title'] }}</h2>
+    {% if test['description'] %}
+      <p class="test-desc">{{ test['description'] }}</p>
+    {% endif %}
+    <div class="test-meta">
+      <div class="meta-pill">Лимит: <span>{{ test['time_limit_min'] }} мин</span></div>
+      <div class="meta-pill">Проходной балл: <span>{{ test['pass_score'] }}%</span></div>
+      <div class="meta-pill">Вопросов: <span>{{ questions|length }}</span></div>
+    </div>
+  </div>
 
   <form method="post">
     {% for q in questions %}
       <div class="card">
-        <p><b>{{ loop.index }}. {{ q['prompt'] }}</b> ({{ q['points'] }} балл.)</p>
-        {% for opt in options_by_q[q['id']] %}
-          <p>
-            <label>
+        <div class="q-head">
+          <p class="q-prompt">{{ loop.index }}. {{ q['prompt'] }}</p>
+          <span class="q-points">{{ q['points'] }} балл.</span>
+        </div>
+
+        <div class="options-list">
+          {% for opt in options_by_q[q['id']] %}
+            <label class="option-row">
               <input type="radio" name="q_{{ q['id'] }}" value="{{ opt['id'] }}" required>
-              {{ opt['option_text'] }}
+              <span>{{ opt['option_text'] }}</span>
             </label>
-          </p>
-        {% endfor %}
+          {% endfor %}
+        </div>
       </div>
     {% endfor %}
-    <button type="submit">Завершить тест</button>
+
+    <div class="submit-bar">
+      <button type="submit" class="submit-btn">Завершить тест</button>
+    </div>
   </form>
 {% endblock %}
